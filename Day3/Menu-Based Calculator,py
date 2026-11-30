@@ -1,0 +1,71 @@
+#Menu-Based Calculator
+
+def addition(a,b):
+    return a+b;
+
+
+def subtraction(a,b):
+   return a-b
+
+
+def product(a,b):
+    return a*b
+
+def division(a,b):
+    if(b==0):
+        return "0 division error!!"
+    else:
+        return a/b;
+
+def getnum():
+    num = int(input("Enter Any number: "))
+    return num 
+
+def mod(a,b):
+    if(b==0):
+        return "num Mod 0 Error!"
+    else:
+        return a%b
+
+
+
+while True:
+    n1= getnum()
+    n2= getnum()
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Modulus")
+    print("6. Exit")
+
+    choice = int(input("What's your choice? "))
+
+    match choice:
+
+        case 1:
+            
+            print("The sum of two numbers is :",addition(n1,n2));
+
+        case 2:
+           print("The difference of two numbers is :",subtraction(n1,n2));
+
+        case 3:
+            print("The product of two numbers is :",product(n1,n2));
+        case 4:
+            print("The division of two numbers is :",division(n1,n2));
+        case 5:
+            print("num1 mod num2  is :",mod(n1,n2));
+
+        case 6:
+            print("Program exited successfully")
+            break
+
+        case _:
+            print("Invalid Choice!!")
+
+    answer = input("\nDo you want to continue? (yes/no): ").lower().strip()
+
+    if answer == "no":
+        print("Thank you!")
+        break
