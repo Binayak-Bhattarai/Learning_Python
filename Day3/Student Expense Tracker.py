@@ -2,8 +2,8 @@
 
 
 def view_expense(data):
-    for data in expenses:
-        print(data["name"], data["amount"])
+    for expense in data:
+        print(expense["name"], expense["amount"])
 
 
 def add_expense(data):
@@ -17,21 +17,22 @@ def add_expense(data):
         "amount": amt})
 
 def remove_expense(data):
-    n= input("Enter name of expense u want to remove")
-    amt=float(input("Enter amount of the expense u want to remove"))
+    n = input("Enter name of expense you want to remove: ")
+    amt = float(input("Enter amount of the expense you want to remove: "))
+
     for i in data:
-        if(i["name"]==n and i["amount"]== amt):
-                removed = data.pop(n)
-                print(removed)
-                removed=data.pop(amt)
-                print(removed)
-                break
+        if i["name"] == n and i["amount"] == amt:
+            data.remove(i)
+            print("Expense removed:", i)
+            break
+    else:
+        print("Expense not found")
 
     
 def calc_total(data):
     total=0
     for amt in data:
-        total= total+data["amount"]
+        total= total+amt["amount"]
     return total    
 
 expenses = [
