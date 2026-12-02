@@ -11,15 +11,12 @@ try:
         else:
             marks.append(m)
 
-except  ValueError:
-    print("Invalid input! Please enter a numeric value.")
-
 except  ValueError as err:
     print("Invalid input! ",err)    
 
 else:
     total= 0
-    for i in marks:
+    for i in range(0,5):
         total+=marks[i];
     percentage= (total/5)
 
@@ -38,7 +35,6 @@ else:
              print("Student passed with C grade")
     else:
          print("student failed , grade F")
-
 
 
 finally:
